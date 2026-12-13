@@ -1,0 +1,9 @@
+{
+  "views": [
+    {"view": "reverb", "minModules": 20, "models": ["M426"]}
+  ],
+  "rust": {"crates": ["wbs-pitch-shifter"]},
+  "api": [
+    {"path": "/api/racks", "keys": ["modules", "racks"]}
+  ]
+}

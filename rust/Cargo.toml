@@ -1,0 +1,19 @@
+# Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
+# The M426 Pitch Shifter's DSP: a phase vocoder (1024 / hop 256, the M466S frame) with FORMANT keep, or two
+# crossfaded read heads (LOW LAT), with the insert's JSON settings. Its own workspace: the Ward-Beck Plugin-Core inserts
+# (wbs-inserts) take it by git URL (WBSps.ca/.cargo/config.toml points it at the Tap's clone) and the Audio Tap runs it
+# as a rack module.
+#   cargo test     (in this folder)
+[package]
+name = "wbs-pitch-shifter"
+version = "26.12.13"
+edition = "2021"
+license = "Apache-2.0"
+description = "Ward-Beck M426 Pitch Shifter: +/-12 semitones, +/-100 cents, FORMANT keep, phase vocoder or low-latency read heads"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde_json = "1"
+rustfft = "6.4"
