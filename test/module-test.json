@@ -1,6 +1,6 @@
 {
   "views": [
-    {"view": "reverb", "minModules": 20, "models": ["M426"]}
+    {"view": "reverb", "tab": 2, "minModules": 10, "models": ["M426"]}
   ],
   "rust": {"crates": ["wbs-pitch-shifter"]},
   "api": [
