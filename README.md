@@ -6,7 +6,7 @@ to pitch**.
 
 From the DSP Modules Audit of 2026-12-13 (2026|59), item 2.12
 ([XTM.WBSps.ca#135](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/135); was PIT-1); it stands in the XTM's
-REVERB rack, rack 2 (EFFECTS ▸ REVERB).
+REVERB bucket, bucket 2 (EFFECTS ▸ REVERB).
 
 ## Controls
 
@@ -37,9 +37,9 @@ Meters: `ratio`, `shift_cents`, `latency_ms`, `latency_samples` (the face's LAT 
 ## Layout
 
 - `rust/`: the DSP, crate `wbs-pitch-shifter` (its own workspace). Ward-Beck-Plugin-Core's inserts take it by git URL
-  as the insert `M426`; the Audio Tap runs it in its racks (`/api/racks`, ids `M426` … `M426.10`, output
+  as the insert `M426`; the Audio Tap runs it in its buckets (`/api/racks`, ids `M426` … `M426.10`, output
   `<source>.Shifted`).
-- `web/M426.ts`: the face, for the XTM's REVERB rack (`src/views/reverb-view.ts` in the XTM).
+- `web/M426.ts`: the face, for the XTM's REVERB bucket (`src/views/reverb-view.ts` in the XTM).
 - [TEST.md](TEST.md), [test/module-test.json](test/module-test.json): the tests.
 
 ## Licence

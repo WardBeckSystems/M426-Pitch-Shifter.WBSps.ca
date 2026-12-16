@@ -28,7 +28,7 @@ node tools/module-test.mjs Pitch-Shifter.WBSps.ca
 ```
 
 It runs what [test/module-test.json](test/module-test.json) lists: links, the XTM opened headless on EFFECTS ▸ REVERB
-(the M426s in rack 2, nothing spilling out of a module), and `/api/racks` when the Tap answers.
+(the M426s in bucket 2, nothing spilling out of a module), and `/api/racks` when the Tap answers.
 
 ## By hand
 
