@@ -7,7 +7,7 @@
       "view": "reverb",
       "archive": null,
       "from": null,
-      "core": { "repo": "WardBeckSystems/Pitch-Shifter.WBSps.ca", "path": "rust/src", "crate": "wbs-pitch-shifter" },
+      "core": { "repo": "WardBeckSystems/M426-Pitch-Shifter.WBSps.ca", "path": "rust/src", "crate": "wbs-pitch-shifter" },
       "engine": { "plugin": "racks", "device": "M426.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [

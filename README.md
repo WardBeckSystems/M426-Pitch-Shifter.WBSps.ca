@@ -3,7 +3,7 @@
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **M426 Pitch Shifter** | MOVES THE PITCH, KEEPS THE TIME | [#reverb-2](https://xtm.wbsps.ca/#reverb-2) | new module | [wbs-pitch-shifter](https://github.com/WardBeckSystems/Pitch-Shifter.WBSps.ca/tree/main/rust/src) |
+| **M426 Pitch Shifter** | MOVES THE PITCH, KEEPS THE TIME | [#reverb-2](https://xtm.wbsps.ca/#reverb-2) | new module | [wbs-pitch-shifter](https://github.com/WardBeckSystems/M426-Pitch-Shifter.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
 A pitch shifter for the Ward-Beck XTM and the Ward-Beck Audio Tap: it moves a flow's pitch up or down without changing
@@ -153,7 +153,7 @@ All of them, with their values now: `GET /api/params`.
 <!-- made:hooks -->
 ### DSP and engine
 
-Crate [`wbs-pitch-shifter`](https://github.com/WardBeckSystems/Pitch-Shifter.WBSps.ca/tree/main/rust/src). `M426::latency` gives the latency. Latency: 1024 samples (21.3 ms at 48 kHz). Latency: 0.5 ms + half the sweep (10.5 ms), on average.
+Crate [`wbs-pitch-shifter`](https://github.com/WardBeckSystems/M426-Pitch-Shifter.WBSps.ca/tree/main/rust/src). `M426::latency` gives the latency. Latency: 1024 samples (21.3 ms at 48 kHz). Latency: 0.5 ms + half the sweep (10.5 ms), on average.
 
 | Public item | What it does |
 |---|---|
@@ -192,7 +192,7 @@ In `Cargo.toml`:
 
 ```toml
 [dependencies]
-wbs-pitch-shifter = { git = "https://github.com/WardBeckSystems/Pitch-Shifter.WBSps.ca" }
+wbs-pitch-shifter = { git = "https://github.com/WardBeckSystems/M426-Pitch-Shifter.WBSps.ca" }
 ```
 
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
