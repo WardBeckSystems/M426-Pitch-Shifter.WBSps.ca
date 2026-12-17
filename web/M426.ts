@@ -6,7 +6,7 @@
  * Ward-Beck-Plugin-Core, run by the Audio Tap (/api/racks); its output flow is `<source>.Shifted`.
  *
  *   +12.50 ST        the red screen: the shift, exact (SEMITONES + CENTS / 100)
- *   LAT 21.3 MS      the red screen: the latency it adds now (the done-when: "latency reported")
+ *   LAT 21.3 MS      the red screen (NO TAP without one): the latency it adds now (the done-when: "latency reported")
  *   SEMITONES        −12 … +12, the big knob (whole semitones)
  *   CENTS · MIX      −100 … +100 (fine) · 0 … 100 % wet (the dry is delayed to line up)
  *   FORMANT          the white key: keep the voice's formants (off for disguise: they move with the pitch)
@@ -20,6 +20,7 @@
 import type { InsertFace, Panel, Setting } from '../../src/modules/insert-rack';
 import { keyName } from '../../src/modules/insert-kit';
 import { dotName } from '../../src/views/xtm/lib/dot-name';
+import { racks } from '../../src/audio/engine/racks';
 
 /** The width of the panel and its centre line, mm; the left and right columns. Why: one module wide, as the DLY-1K. */
 const W = 55.49, C = W / 2, L = 15, R = 40.5;
@@ -33,9 +34,9 @@ const PANEL: Panel = {
     { kind: 'knob', key: 'semitones', label: 'SEMITONES', at: [C, 146], d: 18, barrel: true, min: -12, max: 12, step: 1, unit: 'st', ticks: 25, scale: [[-12, '-12'], [-7, '-7'], [0, '0'], [7, '+7'], [12, '+12']] },
     { kind: 'text', at: [C, 125], s: 'SEMITONES', size: 2.4 },
     { kind: 'knob', key: 'cents', label: 'CENTS', at: [L, 108], d: 12, min: -100, max: 100, step: 1, unit: 'cents', ticks: 5, scale: [[-100, '-100'], [0, '0'], [100, '+100']] },
-    { kind: 'text', at: [L, 96], s: 'CENTS', size: 2 },
+    { kind: 'text', at: [L, 94], s: 'CENTS', size: 2 },
     { kind: 'knob', key: 'mix', label: 'MIX', at: [R, 108], d: 12, min: 0, max: 100, step: 1, unit: '%', ticks: 5, scale: [[0, 'DRY'], [50, '50'], [100, 'WET']] },
-    { kind: 'text', at: [R, 96], s: 'MIX %', size: 2 },
+    { kind: 'text', at: [R, 94], s: 'MIX %', size: 2 },
     { kind: 'push', key: 'formant', label: 'FORMANT (lit: the formants stay)', at: [L, 82], d: 8, colour: 'white' },
     { kind: 'text', at: [L, 75], s: 'FORMANT', size: 2 },
     { kind: 'push', key: 'low_latency', label: 'LOW LAT (lit: two read heads, about 10 ms)', at: [R, 82], d: 8, colour: 'white' },
@@ -55,8 +56,8 @@ const shift = (st: number, ct: number) => {
   const v = st + ct / 100;
   return `${v > 0 ? '+' : v < 0 ? '-' : ' '}${Math.abs(v).toFixed(2)} ST`;
 };
-/** Gives the latency as the screen shows it (LAT 21.3MS), blank with no Tap. */
-const lat = (m: Record<string, unknown> | null) => (typeof m?.latency_ms === 'number' ? `LAT${m.latency_ms.toFixed(1).padStart(5)}MS` : '');
+/** Gives the latency as the screen shows it (LAT 21.3MS): NO TAP without one, blank with no flow. */
+const lat = (m: Record<string, unknown> | null) => (typeof m?.latency_ms === 'number' ? `LAT${m.latency_ms.toFixed(1).padStart(5)}MS` : racks.online ? '' : 'NO TAP');
 
 /** Makes an M426 face with id `id`. Why: the REVERB view puts ten in its second rack. */
 export function m426(id: string, rackBreak = false): InsertFace {

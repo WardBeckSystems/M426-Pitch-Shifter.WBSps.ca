@@ -10,7 +10,7 @@ REVERB bucket 2 (EFFECTS ▸ REVERB).
 
 ## How to use
 
-The top red screen shows the exact shift. The one below it shows the latency.
+The top red screen shows the exact shift. The one below it shows the latency, or NO TAP.
 
 - To disguise a voice, turn SEMITONES and leave FORMANT off.
 - To change the pitch but keep the sound of the same person, push FORMANT.
