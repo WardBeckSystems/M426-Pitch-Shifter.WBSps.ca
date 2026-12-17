@@ -32,7 +32,7 @@ It runs what [test/module-test.json](test/module-test.json) lists: links, the XT
 
 ## By hand
 
-Start the Audio Tap and open the XTM, EFFECTS ▸ REVERB, rack 2.
+Start the Audio Tap and open the XTM, EFFECTS ▸ REVERB, bucket 2.
 
 1. On an M426 pick a flow on the RECEIVER: a voice. Its output is `<source>.Shifted`.
 2. SEMITONES −4, FORMANT off: the voice is lower and "bigger" (disguised); the red screen reads −4.00 ST.

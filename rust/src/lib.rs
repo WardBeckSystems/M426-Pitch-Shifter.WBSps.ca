@@ -5,7 +5,7 @@
 //! DSP Modules Audit 2026-12-13 (2026|59), item 2.12, XTM.WBSps.ca#135 (was PIT-1; user, 2026-12-13: "use WBS
 //! catalogue model numbers", "each deserves its own repo"). This repo's DSP, wrapped as an insert by
 //! Ward-Beck-Plugin-Core (`inserts/src/repo_modules.rs`) and run by the Audio Tap's racks; the face stands in the
-//! XTM's REVERB rack, rack 2 (EFFECTS ▸ REVERB).
+//! XTM's REVERB bucket 2 (EFFECTS ▸ REVERB).
 //!
 //! The controls: SEMITONES −12 … +12, CENTS −100 … +100 (fine), FORMANT (keep the voice's formants where they were:
 //! the pitch moves, the "size" of the voice does not; off, for voice disguise, the formants move with it), LOW LAT
@@ -32,13 +32,17 @@ use serde_json::{json, Map, Value};
 use std::f64::consts::PI;
 use std::sync::Arc;
 
-/// The ranges of the controls. Why: `set` checks each against them, and the face draws them.
+// The ranges of the controls (lowest, highest). Why: `set` checks each against them, and the face draws them.
+/// The range of SEMITONES.
 pub const SEMITONES: (f32, f32) = (-12.0, 12.0);
+/// The range of CENTS, hundredths of a semitone.
 pub const CENTS: (f32, f32) = (-100.0, 100.0);
+/// The range of MIX, %: 0 dry, 100 wet.
 pub const MIX: (f32, f32) = (0.0, 100.0);
-/// The vocoder's frame and hop. Why: the M466S frame (four-fold overlap); 21.3 ms at 48 kHz is short enough for a
+/// The vocoder's frame, samples. Why: the M466S frame (four-fold overlap); 21.3 ms at 48 kHz is short enough for a
 /// voice on air, and 47 Hz bins still resolve a low voice's harmonics.
 pub const FRAME: usize = 1024;
+/// The samples from one frame to the next.
 pub const HOP: usize = 256;
 /// The read heads' sweep and their shortest delay, ms. Why: 20 ms is longer than a voice's pitch period (so a head
 /// holds whole periods) and short enough that the latency stays about 10 ms.

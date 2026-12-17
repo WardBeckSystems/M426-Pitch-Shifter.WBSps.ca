@@ -6,7 +6,16 @@ to pitch**.
 
 From the DSP Modules Audit of 2026-12-13 (2026|59), item 2.12
 ([XTM.WBSps.ca#135](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/135); was PIT-1); it stands in the XTM's
-REVERB bucket, bucket 2 (EFFECTS ▸ REVERB).
+REVERB bucket 2 (EFFECTS ▸ REVERB).
+
+## How to use
+
+The top red screen shows the exact shift. The one below it shows the latency.
+
+- To disguise a voice, turn SEMITONES and leave FORMANT off.
+- To change the pitch but keep the sound of the same person, push FORMANT.
+- LOW LAT halves the latency, from 21.3 ms to 10.5 ms at 48 kHz. FORMANT does nothing while LOW LAT is on.
+- Push the red key (IN, lettered PTCH) to compare with the input. With IN out there is no latency.
 
 ## Controls
 
@@ -34,12 +43,20 @@ Meters: `ratio`, `shift_cents`, `latency_ms`, `latency_samples` (the face's LAT 
    sin² / cos² so the one that jumps is silent. Latency 0.5 ms + half the sweep (10.5 ms) on average.
 4. No shift and no FORMANT: a straight delay of the same latency.
 
+## Reuse it
+
+Use one `M426` for each flow: it keeps the frames and the lines of all the channels of that flow, at most 64. `process`
+works in place, on blocks of any length. A new sample rate or channel count starts again from silence. Ask `latency(rate)`
+for the delay in samples, and delay the other flows by the same amount to keep them in step.
+
 ## Layout
 
 - `rust/`: the DSP, crate `wbs-pitch-shifter` (its own workspace). Ward-Beck-Plugin-Core's inserts take it by git URL
   as the insert `M426`; the Audio Tap runs it in its buckets (`/api/racks`, ids `M426` … `M426.10`, output
   `<source>.Shifted`).
+- `rust/examples/use_it.rs`: the DSP in a program of your own.
 - `web/M426.ts`: the face, for the XTM's REVERB bucket (`src/views/reverb-view.ts` in the XTM).
+- [module.json](module.json): the card of the module: its number, its engine and its guide.
 - [TEST.md](TEST.md), [test/module-test.json](test/module-test.json): the tests.
 
 ## Licence

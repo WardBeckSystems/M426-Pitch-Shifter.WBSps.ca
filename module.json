@@ -1,0 +1,24 @@
+{
+  "modules": [
+    {
+      "model": "M426",
+      "name": "Pitch Shifter",
+      "does": "MOVES THE PITCH, KEEPS THE TIME",
+      "view": "reverb",
+      "archive": null,
+      "from": null,
+      "core": { "repo": "WardBeckSystems/Pitch-Shifter.WBSps.ca", "path": "rust/src", "crate": "wbs-pitch-shifter" },
+      "engine": { "plugin": "racks", "device": "M426.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "TURN SEMITONES to move the pitch.",
+        "TURN CENTS for a fine change.",
+        "PUSH FORMANT to keep the voice's size.",
+        "PUSH LOW LAT for less delay.",
+        "LISTEN: the pitch moves, the speed stays."
+      ]
+    }
+  ]
+}
