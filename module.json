@@ -11,13 +11,13 @@
       "engine": { "plugin": "racks", "device": "M426.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "TURN SEMITONES to move the pitch.",
         "TURN CENTS for a fine change.",
         "PUSH FORMANT to keep the voice's size.",
-        "PUSH LOW LAT for less delay.",
-        "LISTEN at an M470W: PICK the .Shifted flow."
+        "LISTEN to the .Shifted flow at an M470W."
       ]
     }
   ]
