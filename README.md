@@ -76,7 +76,7 @@ Meters: `ratio`, `shift_cents`, `latency_ms`, `latency_samples` (the face's LAT 
 | M426 | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
 | M426 | out | `wbs-rack-m426`, named `<source>.Shifted` | as the input | as the input |
 
-Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m426/semitones` is `GetRacksM426Semitones` and `SetRacksM426Semitones`.
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m426/semitones` is `GetRacksM426Semitones` and `SetRacksM426Semitones`; by OSC, the address `/racks/m426/semitones`.
 <!-- /made:io -->
 
 ## API
