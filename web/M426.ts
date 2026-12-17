@@ -22,7 +22,7 @@ import { keyName } from '../../src/modules/insert-kit';
 import { dotName } from '../../src/views/xtm/lib/dot-name';
 import { racks } from '../../src/audio/engine/racks';
 
-/** The width of the panel and its centre line, mm; the left and right columns. Why: one module wide, as the DLY-1K. */
+/** The width of the panel and its centre line, mm; the left and right columns. Why: one module wide, as the M423K. */
 const W = 55.49, C = W / 2, L = 15, R = 40.5;
 
 /** The M426 panel. Why: the faces are data (src/modules/insert-face.ts). */
