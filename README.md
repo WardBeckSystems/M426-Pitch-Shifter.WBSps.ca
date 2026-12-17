@@ -1,5 +1,11 @@
 # M426 Pitch Shifter
 
+<!-- made:top -->
+| Module | What it does | Live module | Archive document | Core code |
+|---|---|---|---|---|
+| **M426 Pitch Shifter** | MOVES THE PITCH, KEEPS THE TIME | [#reverb-2](https://xtm.wbsps.ca/#reverb-2) | new module | [wbs-pitch-shifter](https://github.com/WardBeckSystems/Pitch-Shifter.WBSps.ca/tree/main/rust/src) |
+<!-- /made:top -->
+
 A pitch shifter for the Ward-Beck XTM and the Ward-Beck Audio Tap: it moves a flow's pitch up or down without changing
 its time. On a broadcast job it **disguises a protected source's voice** in news, and brings a **sped-up playback back
 to pitch**.
@@ -8,7 +14,39 @@ From the DSP Modules Audit of 2026-12-13 (2026|59), item 2.12
 ([XTM.WBSps.ca#135](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/135); was PIT-1); it stands in the XTM's
 REVERB bucket 2 (EFFECTS ▸ REVERB).
 
+## Front
+
+<!-- made:front -->
+<img src="docs/front.png" alt="The front of the M426 Pitch Shifter" height="560">
+<!-- /made:front -->
+
+## In its bucket
+
+<!-- made:bucket -->
+<img src="docs/bucket.png" alt="The whole bucket: REVERB in the XTM" width="100%">
+<!-- /made:bucket -->
+
+## Its board
+
+<!-- made:board -->
+Hold the model number M426 for 0.6 s: the board opens.
+
+<img src="docs/pcb.png" alt="The board: IN, GUIDE, CIRCUIT, SETTINGS, OUT" width="100%">
+<!-- /made:board -->
+
 ## How to use
+
+<!-- made:use -->
+Open the XTM at [#reverb-2](https://xtm.wbsps.ca/#reverb-2). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. TURN SEMITONES to move the pitch.
+4. TURN CENTS for a fine change.
+5. PUSH FORMANT to keep the voice's size.
+6. PUSH LOW LAT for less delay.
+7. LISTEN: the pitch moves, the speed stays.
+<!-- /made:use -->
 
 The top red screen shows the exact shift. The one below it shows the latency, or NO TAP.
 
@@ -30,6 +68,192 @@ The top red screen shows the exact shift. The one below it shows the latency, or
 
 Meters: `ratio`, `shift_cents`, `latency_ms`, `latency_samples` (the face's LAT screen), `formant` (FORMANT works now).
 
+## Ins and outs
+
+<!-- made:io -->
+| Module |  | Flow | Channels | Rate |
+|---|---|---|---|---|
+| M426 | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| M426 | out | `wbs-rack-m426`, named `<source>.Shifted` | as the input | as the input |
+
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m426/semitones` is `GetRacksM426Semitones` and `SetRacksM426Semitones`.
+<!-- /made:io -->
+
+## API
+
+<!-- made:api -->
+The Tap answers on `http://localhost:8467`. A second copy has the id `M426.2`, and so on.
+
+**`GET /api/racks`** gives each insert that runs: `{ "modules": […], "racks": { "<id>": { … } }, "max_channels": 64 }`. One entry of `racks`:
+
+```json
+{
+  "id": "M426",
+  "module": "M426",
+  "on": true,
+  "source": "wbs-flow-ref-tone",
+  "source_label": "Ward-Beck POD-33 Precision Tone Flow (Float32 5.1)",
+  "keyed": false,
+  "key": "",
+  "key_label": "",
+  "key_dbfs": [],
+  "key_db": 0,
+  "channels": 6,
+  "rate": 48000,
+  "settings": {
+    "insert": true,
+    "semitones": 0,
+    "cents": 0,
+    "formant": false,
+    "low_latency": false,
+    "mix": 100,
+    "pre_gain_db": 0,
+    "pre_drive": 0,
+    "…": "2 more keys"
+  },
+  "…": "7 more keys",
+  "in_dbfs": ["…"],
+  "out_dbfs": ["…"]
+}
+```
+
+**`POST /api/racks`** changes one module. The answer is its entry of `racks`.
+
+```sh
+curl -s localhost:8467/api/racks -d '{"id":"M426","source":"wbs-flow-ref-tone"}'   # the source
+curl -s localhost:8467/api/racks -d '{"id":"M426","settings":{"semitones":0}}'
+curl -s localhost:8467/api/racks -d '{"id":"M426","on":false}'   # out: straight through
+```
+<!-- /made:api -->
+
+## Parameters
+
+<!-- made:params -->
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/m426/on` | M426 · IN | bool | true, false | – | – | get, set |
+| `racks/m426/insert` | M426 · INSERT | bool | true, false | – | – | get, set |
+| `racks/m426/semitones` | M426 · SEMITONES | number | −12 … 12 | st | 1 | get, set |
+| `racks/m426/cents` | M426 · CENTS | number | −100 … 100 | cents | 1 | get, set |
+| `racks/m426/formant` | M426 · FORMANT | bool | true, false | – | – | get, set |
+| `racks/m426/low_latency` | M426 · LOW LAT | bool | true, false | – | – | get, set |
+| `racks/m426/mix` | M426 · MIX | number | 0 … 100 | % | 1 | get, set |
+| `racks/m426/pre_gain_db` | M426 · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/m426/pre_drive` | M426 · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m426/out_drive` | M426 · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m426/out_db` | M426 · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+The same names, without `racks/<id>/`, are the keys of `settings` in `POST /api/racks` (`on` is beside them). A range that is not here is not stated by the registry; the DSP refuses a value that is out of its range and says why.
+
+All of them, with their values now: `GET /api/params`.
+<!-- /made:params -->
+
+## Hooks and handles
+
+<!-- made:hooks -->
+### DSP and engine
+
+Crate [`wbs-pitch-shifter`](https://github.com/WardBeckSystems/Pitch-Shifter.WBSps.ca/tree/main/rust/src). `M426::latency` gives the latency. Latency: 1024 samples (21.3 ms at 48 kHz). Latency: 0.5 ms + half the sweep (10.5 ms), on average.
+
+| Public item | What it does |
+|---|---|
+| `const SEMITONES: (f32, f32) = (-12.0, 12.0)` | The range of SEMITONES. |
+| `const CENTS: (f32, f32) = (-100.0, 100.0)` | The range of CENTS, hundredths of a semitone. |
+| `const MIX: (f32, f32) = (0.0, 100.0)` | The range of MIX, %: 0 dry, 100 wet. |
+| `const FRAME: usize = 1024` | The vocoder's frame, samples. |
+| `const HOP: usize = 256` | The samples from one frame to the next. |
+| `fn ratio_of(semitones: f32, cents: f32) -> f64` | Gives the pitch ratio of `semitones` and `cents`. |
+| `struct M426` | The M426 Pitch Shifter: SEMITONES, CENTS, FORMANT, LOW LAT, MIX, IN. |
+| `fn new() -> M426` (`M426`) | In, 0 semitones, 0 cents, FORMANT off, the vocoder, MIX 100 %. |
+| `fn ratio(&self) -> f64` (`M426`) | The pitch ratio now (+12 semitones = 2.0). |
+| `fn latency(&self, rate: u32) -> usize` (`M426`) | The latency in samples at `rate`: the vocoder's frame, or the heads' mean delay. |
+| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`M426`) | Shifts `chans` in place (planar). |
+| `fn settings(&self) -> Value` (`M426`) | The controls as JSON. |
+| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M426`) | Changes the controls named in `c`, each checked; nothing changes when one is wrong. |
+| `fn meters(&self) -> Value` (`M426`) | The meters: IN lamp, the ratio, the shift in cents, the latency (ms, at the last rate), and whether FORMANT works now (not in LOW LAT). |
+
+Insert id: `M426`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `lamp`, `ratio`, `shift_cents`, `latency_ms`, `latency_samples`, `formant`.
+
+### Face
+
+| Export | File | What it is |
+|---|---|---|
+| `m426(id, rackBreak)` | [web/M426.ts](web/M426.ts) | Makes an M426 face with id `id`. |
+
+The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `semitones`, `cents`, `mix`, `formant`, `low_latency`, `insert`.
+
+`data-*` marks (the face writes them; the XTM's shell or CSS reads them): `data-ir-cols`, `data-ir-screen`.
+<!-- /made:hooks -->
+
+## Build with it
+
+<!-- made:build -->
+In `Cargo.toml`:
+
+```toml
+[dependencies]
+wbs-pitch-shifter = { git = "https://github.com/WardBeckSystems/Pitch-Shifter.WBSps.ca" }
+```
+
+The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
+
+```rust
+//! The M426 Pitch Shifter in a program of your own: make it, set it, give it a block of audio.
+
+use serde_json::json;
+
+fn main() -> Result<(), String> {
+    let mut fx = wbs_pitch_shifter::M426::new();
+    // four semitones down, the formants move too: a disguised voice
+    fx.set(json!({"semitones": -4, "formant": false}).as_object().unwrap())?;
+    // one block of 256 samples at 48 kHz, stereo: one slice for each channel, changed in place
+    let (mut left, mut right) = (vec![0.1f32; 256], vec![0.1f32; 256]);
+    fx.process(48_000, &mut [&mut left, &mut right]);
+    println!("latency: {} samples", fx.latency(48_000));
+    println!("meters: {}", fx.meters());
+    Ok(())
+}
+```
+
+Build and test:
+
+```sh
+cargo test --manifest-path rust/Cargo.toml
+cargo run --manifest-path rust/Cargo.toml --example use_it
+
+# the face, in the XTM
+git clone --recurse-submodules https://github.com/WardBeckSystems/XTM.WBSps.ca && cd XTM.WBSps.ca
+npm install && npx vite
+```
+<!-- /made:build -->
+
+## Reuse it
+
+<!-- made:reuse -->
+- **As a crate**: `wbs-pitch-shifter` depends on no host. Add the Cargo line above to any Rust program.
+- **As an insert**: `M426` is an id of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). The Audio Tap runs it on any flow (`/api/racks`), and the same DSP runs in a browser as WebAssembly ([`web-dsp`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/web-dsp)).
+- **As a face**: the XTM mounts this repo as `Pitch-Shifter.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/views/reverb-view.ts`):
+
+  ```ts
+  import { m426 } from '../../Pitch-Shifter.WBSps.ca/web/M426';
+  ```
+- **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
+<!-- /made:reuse -->
+
+Use one `M426` for each flow: it keeps the frames and the lines of all the channels of that flow, at most 64. `process`
+works in place, on blocks of any length. A new sample rate or channel count starts again from silence. Ask `latency(rate)`
+for the delay in samples, and delay the other flows by the same amount to keep them in step.
+
+## Test
+
+<!-- made:test -->
+The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
+
+```sh
+node tools/module-test.mjs Pitch-Shifter.WBSps.ca
+```
+<!-- /made:test -->
+
 ## How it works
 
 1. **Phase vocoder** (default): frames of 1024 samples, a hop of 256 (the M466S frame), Hann in and out. Each bin's
@@ -42,12 +266,6 @@ Meters: `ratio`, `shift_cents`, `latency_ms`, `latency_samples` (the face's LAT 
 3. **LOW LAT**: two read heads on a 20 ms delay line read at ratio × the line's speed, half a sweep apart, crossfaded
    sin² / cos² so the one that jumps is silent. Latency 0.5 ms + half the sweep (10.5 ms) on average.
 4. No shift and no FORMANT: a straight delay of the same latency.
-
-## Reuse it
-
-Use one `M426` for each flow: it keeps the frames and the lines of all the channels of that flow, at most 64. `process`
-works in place, on blocks of any length. A new sample rate or channel count starts again from silence. Ask `latency(rate)`
-for the delay in samples, and delay the other flows by the same amount to keep them in step.
 
 ## Layout
 
