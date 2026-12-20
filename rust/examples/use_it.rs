@@ -4,13 +4,13 @@
 use serde_json::json;
 
 fn main() -> Result<(), String> {
-    let mut fx = wbs_pitch_shifter::M426::new();
+    let mut shifter = wbs_pitch_shifter::M426::new();
     // four semitones down, the formants move too: a disguised voice
-    fx.set(json!({"semitones": -4, "formant": false}).as_object().unwrap())?;
+    shifter.set(json!({"semitones": -4, "formant": false}).as_object().unwrap())?;
     // one block of 256 samples at 48 kHz, stereo: one slice for each channel, changed in place
     let (mut left, mut right) = (vec![0.1f32; 256], vec![0.1f32; 256]);
-    fx.process(48_000, &mut [&mut left, &mut right]);
-    println!("latency: {} samples", fx.latency(48_000));
-    println!("meters: {}", fx.meters());
+    shifter.process(48_000, &mut [&mut left, &mut right]);
+    println!("latency: {} samples", shifter.latency(48_000));
+    println!("meters: {}", shifter.meters());
     Ok(())
 }
