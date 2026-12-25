@@ -40,3 +40,5 @@ Start the Audio Tap and open the XTM, EFFECTS ▸ REVERB, bucket 2.
 4. LOW LAT: the LAT screen drops from 21.3 MS to 10.5 MS.
 5. MIX 50: wet and dry together, without comb filtering (the dry is delayed to line up).
 6. IN off: straight through.
+
+Last test by hand: not recorded.

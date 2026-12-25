@@ -153,24 +153,24 @@ All of them, with their values now: `GET /api/params`.
 <!-- made:hooks -->
 ### DSP and engine
 
-Crate [`wbs-pitch-shifter`](https://github.com/WardBeckSystems/M426-Pitch-Shifter.WBSps.ca/tree/main/rust/src). `M426::latency` gives the latency. Latency: 1024 samples (21.3 ms at 48 kHz). Latency: 0.5 ms + half the sweep (10.5 ms), on average.
+Crate [`wbs-pitch-shifter`](https://github.com/WardBeckSystems/M426-Pitch-Shifter.WBSps.ca/tree/main/rust/src). `M426::latency` gives the latency. Latency: 1024 samples (21.3 milliseconds at 48 kilohertz). Latency: 0.5 milliseconds + half the sweep (10.5 milliseconds), on average.
 
 | Public item | What it does |
 |---|---|
 | `const SEMITONES: (f32, f32) = (-12.0, 12.0)` | The range of SEMITONES. |
 | `const CENTS: (f32, f32) = (-100.0, 100.0)` | The range of CENTS, hundredths of a semitone. |
-| `const MIX: (f32, f32) = (0.0, 100.0)` | The range of MIX, %: 0 dry, 100 wet. |
+| `const MIX: (f32, f32) = (0.0, 100.0)` | The range of MIX, percent: 0 dry, 100 wet. |
 | `const FRAME: usize = 1024` | The vocoder's frame, samples. |
 | `const HOP: usize = 256` | The samples from one frame to the next. |
 | `fn ratio_of(semitones: f32, cents: f32) -> f64` | Gives the pitch ratio of `semitones` and `cents`. |
-| `struct M426` | The M426 Pitch Shifter: SEMITONES, CENTS, FORMANT, LOW LAT, MIX, IN. |
+| `struct M426` | The M426 Pitch Shifter: SEMITONES, CENTS, FORMANT, `LOW LAT`, MIX, IN. |
 | `fn new() -> M426` (`M426`) | In, 0 semitones, 0 cents, FORMANT off, the vocoder, MIX 100 %. |
 | `fn ratio(&self) -> f64` (`M426`) | The pitch ratio now (+12 semitones = 2.0). |
 | `fn latency(&self, rate: u32) -> usize` (`M426`) | The latency in samples at `rate`: the vocoder's frame, or the heads' mean delay. |
-| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`M426`) | Shifts `chans` in place (planar). |
-| `fn settings(&self) -> Value` (`M426`) | The controls as JSON. |
-| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M426`) | Changes the controls named in `c`, each checked; nothing changes when one is wrong. |
-| `fn meters(&self) -> Value` (`M426`) | The meters: IN lamp, the ratio, the shift in cents, the latency (ms, at the last rate), and whether FORMANT works now (not in LOW LAT). |
+| `fn process(&mut self, sample_rate: u32, channels: &mut [&mut [f32]])` (`M426`) | Shifts `channels` in place (planar). |
+| `fn settings(&self) -> Value` (`M426`) | The controls as JSON (JavaScript Object Notation); the keys are the insert's wire names. |
+| `fn set(&mut self, controls: &Map<String, Value>) -> Result<(), String>` (`M426`) | Changes the controls named in `controls`, each checked; nothing changes when one is wrong. |
+| `fn meters(&self) -> Value` (`M426`) | The meters: IN lamp, the ratio, the shift in cents, the latency (milliseconds, at the last rate), and whether FORMANT works now (not in `LOW LAT`). |
 
 Insert id: `M426`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `lamp`, `ratio`, `shift_cents`, `latency_ms`, `latency_samples`, `formant`.
 
@@ -203,14 +203,14 @@ The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
 use serde_json::json;
 
 fn main() -> Result<(), String> {
-    let mut fx = wbs_pitch_shifter::M426::new();
+    let mut shifter = wbs_pitch_shifter::M426::new();
     // four semitones down, the formants move too: a disguised voice
-    fx.set(json!({"semitones": -4, "formant": false}).as_object().unwrap())?;
+    shifter.set(json!({"semitones": -4, "formant": false}).as_object().unwrap())?;
     // one block of 256 samples at 48 kHz, stereo: one slice for each channel, changed in place
     let (mut left, mut right) = (vec![0.1f32; 256], vec![0.1f32; 256]);
-    fx.process(48_000, &mut [&mut left, &mut right]);
-    println!("latency: {} samples", fx.latency(48_000));
-    println!("meters: {}", fx.meters());
+    shifter.process(48_000, &mut [&mut left, &mut right]);
+    println!("latency: {} samples", shifter.latency(48_000));
+    println!("meters: {}", shifter.meters());
     Ok(())
 }
 ```
@@ -276,6 +276,59 @@ node tools/module-test.mjs Pitch-Shifter.WBSps.ca
 - `web/M426.ts`: the face, for the XTM's REVERB bucket (`src/views/reverb-view.ts` in the XTM).
 - [module.json](module.json): the card of the module: its number, its engine and its guide.
 - [TEST.md](TEST.md), [test/module-test.json](test/module-test.json): the tests.
+
+## More API (application programming interface) facts
+
+The fields of a `POST /api/racks` body:
+
+| Field | Meaning |
+|---|---|
+| `id` | The module: `M426`, `M426.2` and so on |
+| `source` | The MXL (Media eXchange Layer) flow that the module takes |
+| `on` | `false`: the input goes straight through |
+| `settings` | An object with the keys of [Parameters](#parameters), such as `semitones` |
+
+The Tap also takes a change as a URL (Uniform Resource Locator):
+
+```sh
+curl -s 'localhost:8467/api/racks/M426?on=true&semitones=-4&formant=false'
+```
+
+`GET /api/racks/flows` lists the flows.
+
+## MIDI 2.0
+
+The profile is a draft: [midi/README.md](midi/README.md) and [midi/profile.json](midi/profile.json). MIDI means Musical
+Instrument Digital Interface. The profile now lists the parameters of each insert of the Tap, not only this module.
+The parameters of this module start with `racks/m426`.
+
+## Install
+
+This module is part of the [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap). You do not
+install it alone.
+
+1. Install the Tap. On Linux:
+
+   ```sh
+   curl -LO https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap/releases/latest/download/ward-beck-audio-tap-linux.tar.gz
+   tar xzf ward-beck-audio-tap-linux.tar.gz
+   cd ward-beck-audio-tap-linux
+   bash install.sh
+   ```
+
+2. Or build the Tap from source:
+
+   ```sh
+   git clone --recursive https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap && cd Ward-Beck-Audio-Tap
+   linux/run.sh       # build and run
+   linux/install.sh   # install your build as a user service
+   ```
+
+3. Make sure that the Tap answers: `curl -s localhost:8467/api/racks`.
+4. Open <https://xtm.wbsps.ca>. The face is part of the XTM.
+
+The Linux build is the proven build. The Windows and macOS builds are developer previews. The DSP (Digital Signal Processing) crate comes into the
+Tap through the inserts of Ward-Beck-Plugin-Core.
 
 ## Licence
 
