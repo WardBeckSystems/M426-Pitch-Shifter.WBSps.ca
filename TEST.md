@@ -2,6 +2,10 @@
 
 ## Automated
 
+From a clone of this repository alone: `node test/run.mjs` (it fetches the shell that
+[module-interface.json](module-interface.json) names and writes `test/results/`; the guide is "Test a module" in the XTM's
+[docs/SDK.md](https://github.com/WardBeckSystems/XTM.WBSps.ca/blob/main/docs/SDK.md#test-a-module)).
+
 DSP (`rust/`, its own workspace; in the Audio Tap it is `modules/Pitch-Shifter.WBSps.ca`): `cargo test` in `rust/`, or
 `cargo test -p wbs-pitch-shifter` from a workspace that patches it in. Known answers, at 48 kHz in 256-frame blocks:
 
