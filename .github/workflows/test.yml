@@ -18,5 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@1.94.1
+      # A lock file written inside a checkout with a [patch] configuration above it holds entries that a clone of this
+      # repository alone does not build, and `cargo test --locked` fails there (WardBeckSystems/Ward-Beck-Audio-Tap#101).
+      - name: The lock file holds only what this repository builds
+        run: "! grep -q 'patch.unused' rust/Cargo.lock"
       - name: Tests
         run: cargo test --locked --manifest-path rust/Cargo.toml
