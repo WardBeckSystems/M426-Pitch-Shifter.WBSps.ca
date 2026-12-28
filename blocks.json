@@ -1,0 +1,249 @@
+{
+ "format": 1,
+ "devices": [
+  {
+   "device": "M426",
+   "title": "Pitch Shifter",
+   "plugin": "racks",
+   "source": [
+    "rust/src/lib.rs"
+   ],
+   "blocks": [
+    {
+     "id": "input",
+     "label": "RECEIVER",
+     "role": "input",
+     "does": "The source flow, 1 to 64 channels, read by the Tap racks worker (apps/racks)"
+    },
+    {
+     "id": "rack",
+     "label": "RACK ON",
+     "role": "switch",
+     "does": "Audio pass-through (host: Audio Tap racks)",
+     "parameters": [
+      "racks/m426/on"
+     ]
+    },
+    {
+     "id": "pre",
+     "label": "PRE GAIN AND DRIVE",
+     "role": "gain",
+     "does": "Host preamp: gain -20 to +40 dB, then soft clip tanh(k x)/tanh(k), k = drive/10 (Plugin-Core inserts/src/lib.rs)",
+     "parameters": [
+      "racks/m426/pre_gain_db",
+      "racks/m426/pre_drive"
+     ]
+    },
+    {
+     "id": "in",
+     "label": "IN",
+     "role": "switch",
+     "does": "IN out: straight through",
+     "parameters": [
+      "racks/m426/insert"
+     ]
+    },
+    {
+     "id": "ratio",
+     "label": "PITCH RATIO",
+     "role": "control",
+     "does": "2^((100 semitones + cents)/1200): -12 to +12 semitones, -100 to +100 cents",
+     "parameters": [
+      "racks/m426/semitones",
+      "racks/m426/cents"
+     ]
+    },
+    {
+     "id": "way",
+     "label": "VOCODER OR HEADS",
+     "role": "switch",
+     "does": "LOW LAT picks the two read heads instead of the phase vocoder",
+     "parameters": [
+      "racks/m426/low_latency"
+     ]
+    },
+    {
+     "id": "frame",
+     "label": "FRAME AND WINDOW",
+     "role": "processor",
+     "does": "1024 sample frames every 256, periodic Hann"
+    },
+    {
+     "id": "analysis",
+     "label": "FFT ANALYSIS",
+     "role": "processor",
+     "does": "Magnitude and true frequency of each bin from the phase advance"
+    },
+    {
+     "id": "envelope",
+     "label": "SPECTRAL ENVELOPE",
+     "role": "detector",
+     "does": "Real cepstrum liftered at 1.2 ms; FORMANT divides it out and restores it at the new bin",
+     "parameters": [
+      "racks/m426/formant"
+     ]
+    },
+    {
+     "id": "shift",
+     "label": "PEAK REGION SHIFT",
+     "role": "processor",
+     "does": "Moves each peak's lobe to ratio x its frequency; phases accumulated, locked to the peak"
+    },
+    {
+     "id": "synthesis",
+     "label": "INVERSE FFT OVERLAP ADD",
+     "role": "processor",
+     "does": "Hann again, scaled 1/1.5; latency 1024 samples; ratio 1 without FORMANT is a straight delay"
+    },
+    {
+     "id": "line",
+     "label": "HEAD DELAY LINE",
+     "role": "delay",
+     "does": "Ring per channel for 0.5 to 20.5 ms"
+    },
+    {
+     "id": "sweep",
+     "label": "HEAD SWEEP",
+     "role": "generator",
+     "does": "Phase advancing by (1 - ratio) over a 20 ms sweep"
+    },
+    {
+     "id": "heads",
+     "label": "TWO READ HEADS",
+     "role": "processor",
+     "does": "Half a sweep apart, linear interpolation, sine squared crossfade; 10.5 ms mean latency"
+    },
+    {
+     "id": "dry",
+     "label": "DRY DELAY",
+     "role": "delay",
+     "does": "Input delayed by the latency of the chosen way"
+    },
+    {
+     "id": "mix",
+     "label": "MIX",
+     "role": "mixer",
+     "does": "MIX x shifted + (1 - MIX) x delayed dry, 0 to 100 percent",
+     "parameters": [
+      "racks/m426/mix"
+     ]
+    },
+    {
+     "id": "post",
+     "label": "DRIVE OUT AND TRIM",
+     "role": "gain",
+     "does": "Host output stage: soft clip (drive 0 to 100 percent), then -20 to +20 dB (Plugin-Core inserts/src/lib.rs)",
+     "parameters": [
+      "racks/m426/out_drive",
+      "racks/m426/out_db"
+     ]
+    },
+    {
+     "id": "output",
+     "label": "SHIFTED FLOW",
+     "role": "output",
+     "does": "The output flow of the module"
+    }
+   ],
+   "connections": [
+    [
+     "input",
+     "rack"
+    ],
+    [
+     "rack",
+     "pre"
+    ],
+    [
+     "pre",
+     "in"
+    ],
+    [
+     "in",
+     "way"
+    ],
+    [
+     "way",
+     "frame"
+    ],
+    [
+     "frame",
+     "analysis"
+    ],
+    [
+     "analysis",
+     "shift"
+    ],
+    [
+     "shift",
+     "synthesis"
+    ],
+    [
+     "synthesis",
+     "mix"
+    ],
+    [
+     "mix",
+     "post"
+    ],
+    [
+     "post",
+     "output"
+    ],
+    [
+     "way",
+     "line"
+    ],
+    [
+     "line",
+     "heads"
+    ],
+    [
+     "heads",
+     "mix"
+    ],
+    [
+     "in",
+     "dry"
+    ],
+    [
+     "dry",
+     "mix"
+    ],
+    [
+     "rack",
+     "output"
+    ],
+    [
+     "in",
+     "post"
+    ],
+    [
+     "analysis",
+     "envelope",
+     "control"
+    ],
+    [
+     "envelope",
+     "shift",
+     "control"
+    ],
+    [
+     "ratio",
+     "shift",
+     "control"
+    ],
+    [
+     "ratio",
+     "sweep",
+     "control"
+    ],
+    [
+     "sweep",
+     "heads",
+     "control"
+    ]
+   ]
+  }
+ ]
+}

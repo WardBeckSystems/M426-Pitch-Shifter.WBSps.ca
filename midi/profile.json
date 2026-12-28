@@ -30,7 +30,8 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State"
+        "State",
+        "X-Blocks"
       ],
       "parameters": [
         {
@@ -104,6 +105,252 @@
           "max": 12.0,
           "step": 1.0,
           "unit": "st"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "M426/input",
+          "label": "RECEIVER",
+          "role": "input",
+          "parameters": []
+        },
+        {
+          "name": "M426/rack",
+          "label": "RACK ON",
+          "role": "switch",
+          "parameters": [
+            "racks/m426/on"
+          ]
+        },
+        {
+          "name": "M426/pre",
+          "label": "PRE GAIN AND DRIVE",
+          "role": "gain",
+          "parameters": [
+            "racks/m426/pre_gain_db",
+            "racks/m426/pre_drive"
+          ]
+        },
+        {
+          "name": "M426/in",
+          "label": "IN",
+          "role": "switch",
+          "parameters": [
+            "racks/m426/insert"
+          ]
+        },
+        {
+          "name": "M426/ratio",
+          "label": "PITCH RATIO",
+          "role": "control",
+          "parameters": [
+            "racks/m426/semitones",
+            "racks/m426/cents"
+          ]
+        },
+        {
+          "name": "M426/way",
+          "label": "VOCODER OR HEADS",
+          "role": "switch",
+          "parameters": [
+            "racks/m426/low_latency"
+          ]
+        },
+        {
+          "name": "M426/frame",
+          "label": "FRAME AND WINDOW",
+          "role": "processor",
+          "parameters": []
+        },
+        {
+          "name": "M426/analysis",
+          "label": "FFT ANALYSIS",
+          "role": "processor",
+          "parameters": []
+        },
+        {
+          "name": "M426/envelope",
+          "label": "SPECTRAL ENVELOPE",
+          "role": "detector",
+          "parameters": [
+            "racks/m426/formant"
+          ]
+        },
+        {
+          "name": "M426/shift",
+          "label": "PEAK REGION SHIFT",
+          "role": "processor",
+          "parameters": []
+        },
+        {
+          "name": "M426/synthesis",
+          "label": "INVERSE FFT OVERLAP ADD",
+          "role": "processor",
+          "parameters": []
+        },
+        {
+          "name": "M426/line",
+          "label": "HEAD DELAY LINE",
+          "role": "delay",
+          "parameters": []
+        },
+        {
+          "name": "M426/sweep",
+          "label": "HEAD SWEEP",
+          "role": "generator",
+          "parameters": []
+        },
+        {
+          "name": "M426/heads",
+          "label": "TWO READ HEADS",
+          "role": "processor",
+          "parameters": []
+        },
+        {
+          "name": "M426/dry",
+          "label": "DRY DELAY",
+          "role": "delay",
+          "parameters": []
+        },
+        {
+          "name": "M426/mix",
+          "label": "MIX",
+          "role": "mixer",
+          "parameters": [
+            "racks/m426/mix"
+          ]
+        },
+        {
+          "name": "M426/post",
+          "label": "DRIVE OUT AND TRIM",
+          "role": "gain",
+          "parameters": [
+            "racks/m426/out_drive",
+            "racks/m426/out_db"
+          ]
+        },
+        {
+          "name": "M426/output",
+          "label": "SHIFTED FLOW",
+          "role": "output",
+          "parameters": []
+        }
+      ],
+      "connections": [
+        {
+          "source": "M426/input",
+          "destination": "M426/rack",
+          "control": false
+        },
+        {
+          "source": "M426/rack",
+          "destination": "M426/pre",
+          "control": false
+        },
+        {
+          "source": "M426/pre",
+          "destination": "M426/in",
+          "control": false
+        },
+        {
+          "source": "M426/in",
+          "destination": "M426/way",
+          "control": false
+        },
+        {
+          "source": "M426/way",
+          "destination": "M426/frame",
+          "control": false
+        },
+        {
+          "source": "M426/frame",
+          "destination": "M426/analysis",
+          "control": false
+        },
+        {
+          "source": "M426/analysis",
+          "destination": "M426/shift",
+          "control": false
+        },
+        {
+          "source": "M426/shift",
+          "destination": "M426/synthesis",
+          "control": false
+        },
+        {
+          "source": "M426/synthesis",
+          "destination": "M426/mix",
+          "control": false
+        },
+        {
+          "source": "M426/mix",
+          "destination": "M426/post",
+          "control": false
+        },
+        {
+          "source": "M426/post",
+          "destination": "M426/output",
+          "control": false
+        },
+        {
+          "source": "M426/way",
+          "destination": "M426/line",
+          "control": false
+        },
+        {
+          "source": "M426/line",
+          "destination": "M426/heads",
+          "control": false
+        },
+        {
+          "source": "M426/heads",
+          "destination": "M426/mix",
+          "control": false
+        },
+        {
+          "source": "M426/in",
+          "destination": "M426/dry",
+          "control": false
+        },
+        {
+          "source": "M426/dry",
+          "destination": "M426/mix",
+          "control": false
+        },
+        {
+          "source": "M426/rack",
+          "destination": "M426/output",
+          "control": false
+        },
+        {
+          "source": "M426/in",
+          "destination": "M426/post",
+          "control": false
+        },
+        {
+          "source": "M426/analysis",
+          "destination": "M426/envelope",
+          "control": true
+        },
+        {
+          "source": "M426/envelope",
+          "destination": "M426/shift",
+          "control": true
+        },
+        {
+          "source": "M426/ratio",
+          "destination": "M426/shift",
+          "control": true
+        },
+        {
+          "source": "M426/ratio",
+          "destination": "M426/sweep",
+          "control": true
+        },
+        {
+          "source": "M426/sweep",
+          "destination": "M426/heads",
+          "control": true
         }
       ]
     }

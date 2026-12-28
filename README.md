@@ -1,5 +1,59 @@
 # M426 Pitch Shifter
 
+<!-- made:blocks -->
+## Block diagrams
+
+Solid lines: audio or data. Dotted lines: side chain or control. What each block does: [BLOCKS.md](BLOCKS.md).
+
+### M426 Pitch Shifter
+
+```mermaid
+flowchart LR
+    M426__input(["RECEIVER"])
+    M426__rack{{"RACK ON"}}
+    M426__pre[/"PRE GAIN AND DRIVE"\]
+    M426__in{{"IN"}}
+    M426__ratio[["PITCH RATIO"]]
+    M426__way{{"VOCODER OR HEADS"}}
+    M426__frame["FRAME AND WINDOW"]
+    M426__analysis["FFT ANALYSIS"]
+    M426__envelope>"SPECTRAL ENVELOPE"]
+    M426__shift["PEAK REGION SHIFT"]
+    M426__synthesis["INVERSE FFT OVERLAP ADD"]
+    M426__line["HEAD DELAY LINE"]
+    M426__sweep(["HEAD SWEEP"])
+    M426__heads["TWO READ HEADS"]
+    M426__dry["DRY DELAY"]
+    M426__mix(("MIX"))
+    M426__post[/"DRIVE OUT AND TRIM"\]
+    M426__output(["SHIFTED FLOW"])
+    M426__input --> M426__rack
+    M426__rack --> M426__pre
+    M426__pre --> M426__in
+    M426__in --> M426__way
+    M426__way --> M426__frame
+    M426__frame --> M426__analysis
+    M426__analysis --> M426__shift
+    M426__shift --> M426__synthesis
+    M426__synthesis --> M426__mix
+    M426__mix --> M426__post
+    M426__post --> M426__output
+    M426__way --> M426__line
+    M426__line --> M426__heads
+    M426__heads --> M426__mix
+    M426__in --> M426__dry
+    M426__dry --> M426__mix
+    M426__rack --> M426__output
+    M426__in --> M426__post
+    M426__analysis -.-> M426__envelope
+    M426__envelope -.-> M426__shift
+    M426__ratio -.-> M426__shift
+    M426__ratio -.-> M426__sweep
+    M426__sweep -.-> M426__heads
+```
+
+<!-- /made:blocks -->
+
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
