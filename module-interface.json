@@ -1,7 +1,7 @@
 {
   "format": 1,
   "interfaceVersion": 1,
-  "path": "Pitch-Shifter.WBSps.ca",
+  "path": "SUB MODULE - Pitch-Shifter.WBSps.ca",
   "shell": {
     "repository": "https://github.com/WardBeckSystems/XTM.WBSps.ca.git",
     "commit": "a9f051b65b3c317d087279e534c4ec13c90a34f0"
