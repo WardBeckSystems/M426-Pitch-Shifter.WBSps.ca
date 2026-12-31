@@ -157,13 +157,7 @@ Hold the model number M426 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#reverb-2](https://xtm.wbsps.ca/#reverb-2). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-1. PUSH the bottom screw.
-2. PICK the source at RECEIVER.
-3. PUSH the screw again to close it.
-4. TURN SEMITONES to move the pitch.
-5. TURN CENTS for a fine change.
-6. PUSH FORMANT to keep the voice's size.
-7. LISTEN to the .Shifted flow at an M470W.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 The top red screen shows the exact shift. The one below it shows the latency, or NO TAP.
