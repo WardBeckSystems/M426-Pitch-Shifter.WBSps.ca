@@ -68,6 +68,70 @@ From the DSP Modules Audit of 2026-12-13 (2026|59), item 2.12
 ([XTM.WBSps.ca#135](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/135); was PIT-1); it stands in the XTM's
 REVERB bucket 2 (EFFECTS ▸ REVERB).
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M426 Pitch Shifter
+
+#### What it is for
+
+The M426 moves the pitch of a sound up or down and does not change its speed. Use it to hide the voice of a source in the news, or to correct a recording that plays too fast.
+
+#### How it works
+
+The Audio Tap runs the M426 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Shifted at the end; the source flow does not change. SEMITONES and CENTS add up to the shift. The module needs time to work, and the screen shows it. The source in MIX % is late by the same time.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Shifted, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **Shift screen** | Shows the whole shift in semitones, for example +12.50 ST. |
+| 3 | **Delay screen** | Shows how late the output is, in ms. |
+| 4 | **SEMITONES** | Sets the shift in steps of one semitone, from −12 to +12. It starts at 0. Twelve semitones are one octave. |
+| 5 | **CENTS** | Sets a fine shift, from −100 to +100 hundredths of a semitone. It starts at 0. |
+| 6 | **MIX %** | Sets the balance between the source and the shifted sound, from DRY to WET. It starts at WET. |
+| 7 | **FORMANT** | The white key keeps the size of the voice while its pitch moves. It starts out. It does not work with LOW LAT in. |
+| 8 | **LOW LAT** | The white key makes the module faster: about 10 ms in place of 21 ms at 48 kHz. It starts out. |
+| 9 | **Masking tape** | A strip to write on. Click it to write, to colour it or to draw on it. |
+| 10 | **IN lamp** | The red lamp lights while the module is in. |
+| 11 | **PTCH** | The red key puts the module in or out. It starts in. When it is out, the sound goes straight through. |
+
+#### How to hide the voice of a source
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push PTCH until the IN lamp lights.
+3. Push FORMANT out and set MIX % to WET.
+4. Turn SEMITONES to −4 or lower.
+5. At an M470W, pick the .Shifted flow at HEADPHONE and push LISTEN.
+6. Ask a person who knows the voice to listen.
+
+**Result:** The words are clear, but the person does not know the voice.
+
+#### How to correct a recording that plays 4 % too fast
+
+1. Turn SEMITONES to −1.
+2. Turn CENTS to +32.
+3. Look that the screen shows −0.68 ST.
+
+**Result:** The recording has its true pitch, and its speed stays.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| FORMANT does nothing. | LOW LAT is in. | Push LOW LAT out. |
+| The voice is late against the picture. | The module needs 21 ms to work. | Push LOW LAT in, or delay the picture. |
+| You hear two voices. | MIX % is not at WET. | Turn MIX % to WET. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+#### Good to know
+
+- A pitch shift can be turned back by another person. For a source in danger, use a different voice.
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->

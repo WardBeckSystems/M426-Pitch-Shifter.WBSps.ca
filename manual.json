@@ -1,0 +1,135 @@
+{
+  "modules": [
+    {
+      "model": "M426",
+      "name": "Pitch Shifter",
+      "purpose": "The M426 moves the pitch of a sound up or down and does not change its speed. Use it to hide the voice of a source in the news, or to correct a recording that plays too fast.",
+      "works": "The Audio Tap runs the M426 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Shifted at the end; the source flow does not change. SEMITONES and CENTS add up to the shift. The module needs time to work, and the screen shows it. The source in MIX % is late by the same time.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Shifted, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "Shift screen",
+          "does": "Shows the whole shift in semitones, for example +12.50 ST.",
+          "match": [
+            ".ps-dm:not([data-ir-screen])"
+          ]
+        },
+        {
+          "name": "Delay screen",
+          "does": "Shows how late the output is, in ms.",
+          "match": [
+            "[data-ir-screen=\"lat\"]"
+          ]
+        },
+        {
+          "name": "SEMITONES",
+          "does": "Sets the shift in steps of one semitone, from −12 to +12. It starts at 0. Twelve semitones are one octave.",
+          "match": [
+            "semitones"
+          ]
+        },
+        {
+          "name": "CENTS",
+          "does": "Sets a fine shift, from −100 to +100 hundredths of a semitone. It starts at 0.",
+          "match": [
+            "cents"
+          ]
+        },
+        {
+          "name": "MIX %",
+          "does": "Sets the balance between the source and the shifted sound, from DRY to WET. It starts at WET.",
+          "match": [
+            "mix"
+          ]
+        },
+        {
+          "name": "FORMANT",
+          "does": "The white key keeps the size of the voice while its pitch moves. It starts out. It does not work with LOW LAT in.",
+          "match": [
+            "formant"
+          ]
+        },
+        {
+          "name": "LOW LAT",
+          "does": "The white key makes the module faster: about 10 ms in place of 21 ms at 48 kHz. It starts out.",
+          "match": [
+            "low_latency"
+          ]
+        },
+        {
+          "name": "Masking tape",
+          "does": "A strip to write on. Click it to write, to colour it or to draw on it.",
+          "match": [
+            ".mtape"
+          ]
+        },
+        {
+          "name": "IN lamp",
+          "does": "The red lamp lights while the module is in.",
+          "match": [
+            "[data-ir-lamp=\"lamp\"]"
+          ]
+        },
+        {
+          "name": "PTCH",
+          "does": "The red key puts the module in or out. It starts in. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "hide the voice of a source",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push PTCH until the IN lamp lights.",
+            "Push FORMANT out and set MIX % to WET.",
+            "Turn SEMITONES to −4 or lower.",
+            "At an M470W, pick the .Shifted flow at HEADPHONE and push LISTEN.",
+            "Ask a person who knows the voice to listen."
+          ],
+          "result": "The words are clear, but the person does not know the voice."
+        },
+        {
+          "title": "correct a recording that plays 4 % too fast",
+          "steps": [
+            "Turn SEMITONES to −1.",
+            "Turn CENTS to +32.",
+            "Look that the screen shows −0.68 ST."
+          ],
+          "result": "The recording has its true pitch, and its speed stays."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "FORMANT does nothing.",
+          "cause": "LOW LAT is in.",
+          "remedy": "Push LOW LAT out."
+        },
+        {
+          "sign": "The voice is late against the picture.",
+          "cause": "The module needs 21 ms to work.",
+          "remedy": "Push LOW LAT in, or delay the picture."
+        },
+        {
+          "sign": "You hear two voices.",
+          "cause": "MIX % is not at WET.",
+          "remedy": "Turn MIX % to WET."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "A pitch shift can be turned back by another person. For a source in danger, use a different voice."
+      ]
+    }
+  ]
+}
