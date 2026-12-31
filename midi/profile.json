@@ -30,12 +30,40 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State",
+        "X-State",
+        "X-ParameterList",
+        "X-Blocks",
         "X-Blocks"
       ],
       "parameters": [
         {
+          "path": "inputs/racks/mN-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mN-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mN-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
           "path": "racks/m426/cents",
+          "group": "parameter",
           "kind": "number",
           "min": -100.0,
           "max": 100.0,
@@ -44,18 +72,22 @@
         },
         {
           "path": "racks/m426/formant",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m426/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m426/low_latency",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m426/mix",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -64,10 +96,12 @@
         },
         {
           "path": "racks/m426/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m426/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -76,6 +110,7 @@
         },
         {
           "path": "racks/m426/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -84,6 +119,7 @@
         },
         {
           "path": "racks/m426/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -92,6 +128,7 @@
         },
         {
           "path": "racks/m426/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -100,6 +137,7 @@
         },
         {
           "path": "racks/m426/semitones",
+          "group": "parameter",
           "kind": "number",
           "min": -12.0,
           "max": 12.0,
